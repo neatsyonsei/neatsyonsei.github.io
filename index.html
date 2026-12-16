@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Y-NEATS", "alternateName": ["연세대학교 실전무역학회", "Yonsei Navigators of Economic and Trade Studies"], "url": "https://neatsyonsei.github.io/", "logo": "https://neatsyonsei.github.io/oval-n.png", "foundingDate": "2023", "email": "neatsyonsei@gmail.com", "sameAs": ["https://www.instagram.com/yonsei_neats/"], "parentOrganization": {"@type": "CollegeOrUniversity", "name": "연세대학교"}}</script>
-<link rel="icon" type="image/png" sizes="256x256" href="fav.png?v=4">
+<link rel="icon" type="image/png" href="fav.png?v=5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--navy:#001a54;--bg:#ffffff;--tint:#eef2f8;--ink:#0c1630;--mute:#5b6478;--line:#d5dcea;--sea:#001a54}
@@ -47,8 +47,8 @@ a{color:inherit}
 .cyc .rc{font:600 19px "Noto Serif KR",serif}
 
 .sharp{filter:blur(var(--b,0px));opacity:var(--o,1)}
-.hero{height:auto!important}.stage{position:relative!important;top:0!important;height:auto!important;overflow:hidden;display:flex;flex-direction:column}.hero .w{order:0}.ph{order:1}.hero .w{position:relative!important;inset:auto!important;padding:0!important;min-height:calc(100vh - 61px);min-height:calc(100svh - 61px);justify-content:center!important}.ph{position:relative!important;inset:auto!important;height:auto!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important}.ph img{width:100%!important;height:auto!important;object-fit:fill!important;-webkit-mask-image:linear-gradient(#0000 0,#0000 4%,#000 45%)!important;mask-image:linear-gradient(#0000 0,#0000 4%,#000 45%)!important}.veil{display:none}
-.sharp{filter:none!important;opacity:1!important}@media (prefers-reduced-motion:reduce){.ph img{filter:none!important;opacity:1!important}}
+.hero{height:auto!important}.stage{position:relative!important;top:0!important;height:auto!important;overflow:hidden;display:flex;flex-direction:column}.hero .w{order:0}.ph{order:1}.hero .w{position:relative!important;inset:auto!important;padding:0!important;min-height:calc(100vh - 61px);min-height:calc(100svh - 61px);justify-content:center!important}.ph{position:relative!important;inset:auto!important;height:auto!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important}.ph img{width:100%!important;height:auto!important;object-fit:fill!important;-webkit-mask-image:linear-gradient(#0000,#000 12%)!important;mask-image:linear-gradient(#0000,#000 12%)!important;filter:blur(calc(var(--v,1) * 7px))!important;opacity:calc(1 - var(--v,1) * .85)!important}.veil{display:none}
+.sharp{filter:none!important;opacity:1!important}@media (prefers-reduced-motion:reduce){.stage .ph img{filter:none!important;opacity:1!important}}
 </style>
 </head>
 <body>
@@ -388,10 +388,10 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function f(){
  const max=root.scrollHeight-innerHeight;nav.style.setProperty('--p',(max>0?scrollY/max*100:0).toFixed(2)+'%');
  if(still)return;
- const d=hero.offsetHeight-st.offsetHeight;const p=Math.min(1,Math.max(0,scrollY/(d>50?d:innerHeight*.55)));
+ const ph=st.querySelector('.ph').getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-ph.top)/(innerHeight*.8)));
  const e=p*p*(3-2*p);
  st.style.setProperty('--s',(1.22-.22*e).toFixed(4));
- st.style.setProperty('--v',(1-.92*e).toFixed(3));
+ st.style.setProperty('--v',(1-e).toFixed(3));
  }
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
 }
