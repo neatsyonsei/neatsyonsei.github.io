@@ -341,7 +341,7 @@ nav img{height:22px;width:auto;display:block}
 .pgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;align-items:start}
 .gal{min-width:0}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px}
-@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}}
+@media(max-width:600px){.tabs{position:relative;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}}
 .tabs button{appearance:none;border:0;background:none;color:#9fb0d0;font:inherit;font-size:13px;line-height:1;padding:8px 12px;border-radius:999px;cursor:pointer}
 .tabs button:hover{color:#fff}
 .tabs button[aria-selected=true]{background:#fff;color:var(--navy);font-weight:600}
