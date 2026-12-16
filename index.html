@@ -481,7 +481,7 @@ if(!rm&&Element.prototype.animate){
 }
 const targets=[ab,document.querySelector('#pg'),document.querySelector('.hist')].filter(Boolean);
 if(rm||!('IntersectionObserver' in window)){targets.forEach(t=>t.classList.add('in'));return}
-const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
 targets.forEach(t=>io.observe(t));
 })();
 </script>
