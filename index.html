@@ -347,13 +347,11 @@ nav img{height:22px;width:auto;display:block}
 .tabs button[aria-selected=true]{background:#fff;color:var(--navy);font-weight:600}
 .tabs button:focus-visible,.gtrk:focus-visible,.nv:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .vw{position:relative}
+.pgrid.np{grid-template-columns:minmax(0,1fr);gap:18px}.pgrid.np .vw{display:none}
 .gtrk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .gtrk::-webkit-scrollbar{display:none}
 .gtrk figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
 .gtrk img{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#dfe5ec}
-.nop>div{aspect-ratio:3/2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid #ffffff30;background:#ffffff0d;text-align:center}
-.nop b{font-size:clamp(32px,6vw,56px);font-weight:600;letter-spacing:.02em;color:#fff}
-.nop span{font-size:14px;color:#9fb0d0}
 .nv{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:#ffffffe6;color:var(--navy);font-size:24px;line-height:38px;text-align:center;cursor:pointer;opacity:0;transition:opacity .2s}
 .pv{left:12px}.nx{right:12px}
 .vw:hover .nv,.nv:focus-visible{opacity:1}
@@ -383,7 +381,7 @@ nav .w{max-width:none!important;padding:0 40px!important}
 </style>
 <div class="pplw"><section class="sec" id="people">
 <h2>People</h2>
-<div class="pgrid"><div class="gal"><div class="tabs" role="tablist" aria-label="학기"><button type="button" role="tab" aria-selected="true" data-i="0">2026-2</button><button type="button" role="tab" aria-selected="false" data-i="1">2026-1</button><button type="button" role="tab" aria-selected="false" data-i="2">2025-2</button><button type="button" role="tab" aria-selected="false" data-i="3">2025-1</button><button type="button" role="tab" aria-selected="false" data-i="4">2024-2</button><button type="button" role="tab" aria-selected="false" data-i="5">2024-1</button><button type="button" role="tab" aria-selected="false" data-i="6">2023-2</button><button type="button" role="tab" aria-selected="false" data-i="7">2023-1</button></div><div class="vw"><div class="gtrk" tabindex="0" aria-label="학기별 단체사진, 옆으로 넘겨 이전 학기 보기"><figure><img src="group-26-2.jpg" alt="2026년 2학기 Y-NEATS 단체사진" width="1600" height="1067"></figure><figure><img src="group-26-1.jpg" alt="2026년 1학기 Y-NEATS 단체사진" width="1600" height="1067" loading="lazy"></figure><figure><img src="group-25-2.jpg" alt="2025년 2학기 Y-NEATS 단체사진" width="1600" height="1067" loading="lazy"></figure><figure><img src="group-25-1.jpg" alt="2025년 1학기 Y-NEATS 단체사진" width="1600" height="1067" loading="lazy"></figure><figure class="nop"><div><b>2024-2</b><span>연세대학교 동북아무역학회</span></div></figure><figure class="nop"><div><b>2024-1</b><span>연세대학교 동북아무역학회</span></div></figure><figure class="nop"><div><b>2023-2</b><span>연세대학교 동북아무역학회</span></div></figure><figure class="nop"><div><b>2023-1</b><span>연세대학교 동북아무역학회</span></div></figure></div><button type="button" class="nv pv" aria-label="최근 학기">&#8249;</button><button type="button" class="nv nx" aria-label="이전 학기">&#8250;</button></div></div><dl class="ppl" aria-live="polite"><div><dt>7기</dt><dd><span class="r"><i>학회장</i>안규연</span><span class="r"><i>부학회장</i>최효정</span><span class="r"><i>인사·기획부장</i>고승민</span><span class="r"><i>인사·기획부장</i>안주헌</span><span class="r"><i>운영·관리부장</i>유현지</span><span class="r"><i>운영·관리부장</i>이서영</span></dd></div><div><dt>8기</dt><dd><span class="r"><i>학회장</i>최유민</span><span class="r"><i>부학회장</i>황재훈</span><span>김시현</span><span>박지희</span><span>박현지</span><span>성인준</span><span>신승호</span><span>장영서</span><span>장준원</span></dd></div></dl></div>
+<div class="pgrid"><div class="gal"><div class="tabs" role="tablist" aria-label="학기"><button type="button" role="tab" aria-selected="true" data-i="0">2026-2</button><button type="button" role="tab" aria-selected="false" data-i="1">2026-1</button><button type="button" role="tab" aria-selected="false" data-i="2">2025-2</button><button type="button" role="tab" aria-selected="false" data-i="3">2025-1</button><button type="button" role="tab" aria-selected="false" data-i="4">2024-2</button><button type="button" role="tab" aria-selected="false" data-i="5">2024-1</button><button type="button" role="tab" aria-selected="false" data-i="6">2023-2</button><button type="button" role="tab" aria-selected="false" data-i="7">2023-1</button></div><div class="vw"><div class="gtrk" tabindex="0" aria-label="학기별 단체사진, 옆으로 넘겨 이전 학기 보기"><figure><img src="group-26-2.jpg" alt="2026년 2학기 Y-NEATS 단체사진" width="1600" height="1067"></figure><figure><img src="group-26-1.jpg" alt="2026년 1학기 Y-NEATS 단체사진" width="1600" height="1067" loading="lazy"></figure><figure><img src="group-25-2.jpg" alt="2025년 2학기 Y-NEATS 단체사진" width="1600" height="1067" loading="lazy"></figure><figure><img src="group-25-1.jpg" alt="2025년 1학기 Y-NEATS 단체사진" width="1600" height="1067" loading="lazy"></figure></div><button type="button" class="nv pv" aria-label="최근 학기">&#8249;</button><button type="button" class="nv nx" aria-label="이전 학기">&#8250;</button></div></div><dl class="ppl" aria-live="polite"><div><dt>7기</dt><dd><span class="r"><i>학회장</i>안규연</span><span class="r"><i>부학회장</i>최효정</span><span class="r"><i>인사·기획부장</i>고승민</span><span class="r"><i>인사·기획부장</i>안주헌</span><span class="r"><i>운영·관리부장</i>유현지</span><span class="r"><i>운영·관리부장</i>이서영</span></dd></div><div><dt>8기</dt><dd><span class="r"><i>학회장</i>최유민</span><span class="r"><i>부학회장</i>황재훈</span><span>김시현</span><span>박지희</span><span>박현지</span><span>성인준</span><span>신승호</span><span>장영서</span><span>장준원</span></dd></div></dl></div>
 </section></div>
 <footer class="ft" id="contact">
 <section class="sec">
@@ -441,13 +439,16 @@ function show(i){
  if(still){ppl.innerHTML=html;return}
  ppl.classList.add('sw');setTimeout(()=>{ppl.innerHTML=html;ppl.classList.remove('sw')},180);
 }
-function go(i){i=Math.max(0,Math.min(D.length-1,i));trk.scrollTo({left:i*trk.clientWidth,behavior:still?'auto':'smooth'});show(i)}
-trk.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>show(Math.round(trk.scrollLeft/trk.clientWidth)),90)},{passive:true});
+const N=trk.children.length,pg=g.closest('.pgrid');
+function go(i){i=Math.max(0,Math.min(D.length-1,i));const was=pg.classList.contains('np');pg.classList.toggle('np',i>=N);
+ if(i<N){if(was)trk.scrollLeft=i*trk.clientWidth;else trk.scrollTo({left:i*trk.clientWidth,behavior:still?'auto':'smooth'})}
+ show(i)}
+trk.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(!pg.classList.contains('np'))show(Math.round(trk.scrollLeft/trk.clientWidth))},90)},{passive:true});
 tabs.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
 pv.addEventListener('click',()=>go(cur-1));nx.addEventListener('click',()=>go(cur+1));
 trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 pv.disabled=true;
-addEventListener('resize',()=>{trk.scrollLeft=cur*trk.clientWidth});
+addEventListener('resize',()=>{if(cur<N)trk.scrollLeft=cur*trk.clientWidth});
 }
 
 {
