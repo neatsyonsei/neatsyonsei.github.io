@@ -339,6 +339,24 @@ nav img{height:22px;width:auto;display:block}
 #people{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
 .abph{margin:0}.abph img{display:block;width:100%;height:auto}
 .pgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;align-items:start}
+.gal{min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px}
+.tabs button{appearance:none;border:0;background:none;color:#9fb0d0;font:inherit;font-size:13px;line-height:1;padding:8px 12px;border-radius:999px;cursor:pointer}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected=true]{background:#fff;color:var(--navy);font-weight:600}
+.tabs button:focus-visible,.trk:focus-visible,.nv:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vw{position:relative}
+.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.trk::-webkit-scrollbar{display:none}
+.trk figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.trk img{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#dfe5ec}
+.nv{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:#ffffffe6;color:var(--navy);font-size:24px;line-height:38px;text-align:center;cursor:pointer;opacity:0;transition:opacity .2s}
+.pv{left:12px}.nx{right:12px}
+.vw:hover .nv,.nv:focus-visible{opacity:1}
+.nv[disabled]{opacity:0!important;pointer-events:none}
+@media(hover:none){.nv{display:none}}
+.ppl{transition:opacity .2s}.ppl.sw{opacity:0}
+@media (prefers-reduced-motion:reduce){.ppl{transition:none}}
 .ppl{margin:0;display:grid;gap:26px}
 .ppl>div{display:block}
 .ppl dt{font-size:13px;font-weight:600;color:#9fb0d0;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid #ffffff30}
@@ -361,7 +379,7 @@ nav .w{max-width:none!important;padding:0 40px!important}
 </style>
 <div class="pplw"><section class="sec" id="people">
 <h2>People</h2>
-<div class="pgrid"><figure class="abph"><img class="sharp" src="group.jpg" alt="정장 차림의 Y-NEATS 학회원 단체사진" width="1600" height="1143" loading="lazy"></figure><dl class="ppl"><div><dt>7기</dt><dd><span class="r"><i>학회장</i>안규연</span><span class="r"><i>부학회장</i>최효정</span><span class="r"><i>인사·기획부장</i>고승민</span><span class="r"><i>인사·기획부장</i>안주헌</span><span class="r"><i>운영·관리부장</i>유현지</span><span class="r"><i>운영·관리부장</i>이서영</span></dd></div><div><dt>8기</dt><dd><span class="r"><i>학회장</i>최유민</span><span class="r"><i>부학회장</i>황재훈</span><span>김시현</span><span>박지희</span><span>박현지</span><span>성인준</span><span>신승호</span><span>장영서</span><span>장준원</span></dd></div></dl></div>
+<div class="pgrid"><div class="gal"><div class="tabs" role="tablist" aria-label="학기"><button type="button" role="tab" aria-selected="true" data-i="0">2026-2</button><button type="button" role="tab" aria-selected="false" data-i="1">2026-1</button><button type="button" role="tab" aria-selected="false" data-i="2">2025-2</button><button type="button" role="tab" aria-selected="false" data-i="3">2025-1</button></div><div class="vw"><div class="trk" tabindex="0" aria-label="학기별 단체사진, 옆으로 넘겨 이전 학기 보기"><figure><img src="group-26-2.jpg" alt="2026년 2학기 Y-NEATS 단체사진" width="1600" height="1067"></figure><figure><img src="group-26-1.jpg" alt="2026년 1학기 Y-NEATS 단체사진" width="1600" height="1067" loading="lazy"></figure><figure><img src="group-25-2.jpg" alt="2025년 2학기 Y-NEATS 단체사진" width="1600" height="1067" loading="lazy"></figure><figure><img src="group-25-1.jpg" alt="2025년 1학기 Y-NEATS 단체사진" width="1600" height="1067" loading="lazy"></figure></div><button type="button" class="nv pv" aria-label="최근 학기">&#8249;</button><button type="button" class="nv nx" aria-label="이전 학기">&#8250;</button></div></div><dl class="ppl" aria-live="polite"><div><dt>7기</dt><dd><span class="r"><i>학회장</i>안규연</span><span class="r"><i>부학회장</i>최효정</span><span class="r"><i>인사·기획부장</i>고승민</span><span class="r"><i>인사·기획부장</i>안주헌</span><span class="r"><i>운영·관리부장</i>유현지</span><span class="r"><i>운영·관리부장</i>이서영</span></dd></div><div><dt>8기</dt><dd><span class="r"><i>학회장</i>최유민</span><span class="r"><i>부학회장</i>황재훈</span><span>김시현</span><span>박지희</span><span>박현지</span><span>성인준</span><span>신승호</span><span>장영서</span><span>장준원</span></dd></div></dl></div>
 </section></div>
 <footer class="ft" id="contact">
 <section class="sec">
@@ -394,6 +412,34 @@ function f(){
  st.style.setProperty('--v',(1-e).toFixed(3));
  }
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
+}
+
+{
+const R=(a)=>a.map(x=>Array.isArray(x)?`<span class="r"><i>${x[0]}</i>${x[1]}</span>`:`<span>${x}</span>`).join('');
+const D=[
+[['7기',[['학회장','안규연'],['부학회장','최효정'],['인사·기획부장','고승민'],['인사·기획부장','안주헌'],['운영·관리부장','유현지'],['운영·관리부장','이서영']]],['8기',[['학회장','최유민'],['부학회장','황재훈'],'김시현','박지희','박현지','성인준','신승호','장영서','장준원']]],
+[['6기',[['학회장','김수인'],['부학회장','최민채'],['기획부장','조효제'],['인사팀장','정도영'],['대외협력부장','고현'],['스터디장','박다은'],['총무','조성현'],['출석부장','박예은']]],['7기',['고승민','신현서','안규연','안주헌','유현지','이서영','최효정']]],
+[['5기',[['학회장','천세령'],['부학회장','진수연'],['총무','정민제'],['기획부장','김경준'],['인사팀장','김건우'],['대외협력부장','배서연'],['스터디장','최소연'],['홍보부장','윤소희'],['출석부장','임재민']]],['6기',['고현','김수인','민혜진','박다은','박예은','정도영','조성현','조효제','최민채']]],
+[['4기',[['학회장','공혜연'],['부학회장','심지후'],['총무','박정빈'],['기획부장','김규연'],['출석부장','구민하'],['홍보부장','고예린'],['스터디장','장지효'],'이예은']],['5기',['김건우','김경준','배서연','윤소희','임재민','정민제','진수연','천세령','최소연']]]
+];
+const g=document.querySelector('.gal'),trk=g.querySelector('.trk'),tabs=[...g.querySelectorAll('.tabs button')],ppl=document.querySelector('.ppl'),pv=g.querySelector('.pv'),nx=g.querySelector('.nx');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,t;
+function show(i){
+ if(i===cur)return;cur=i;
+ tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i?'true':'false'));
+ pv.disabled=i===0;nx.disabled=i===D.length-1;
+ const html=D[i].map(([k,a])=>`<div><dt>${k}</dt><dd>${R(a)}</dd></div>`).join('');
+ if(still){ppl.innerHTML=html;return}
+ ppl.classList.add('sw');setTimeout(()=>{ppl.innerHTML=html;ppl.classList.remove('sw')},180);
+}
+function go(i){i=Math.max(0,Math.min(D.length-1,i));trk.scrollTo({left:i*trk.clientWidth,behavior:still?'auto':'smooth'});show(i)}
+trk.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>show(Math.round(trk.scrollLeft/trk.clientWidth)),90)},{passive:true});
+tabs.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+pv.addEventListener('click',()=>go(cur-1));nx.addEventListener('click',()=>go(cur+1));
+trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+pv.disabled=true;
+addEventListener('resize',()=>{trk.scrollLeft=cur*trk.clientWidth});
 }
 
 {
