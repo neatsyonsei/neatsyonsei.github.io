@@ -440,8 +440,8 @@ function show(i,q){
  ppl.classList.add('sw');setTimeout(()=>{ppl.innerHTML=html;ppl.classList.remove('sw')},180);
 }
 const N=trk.children.length,pg=g.closest('.pgrid');
-function go(i){i=Math.max(0,Math.min(D.length-1,i));const was=pg.classList.contains('np'),now=i>=N;
- if(was===now||still){pg.classList.toggle('np',now);if(!now){if(was)trk.scrollLeft=i*trk.clientWidth;else trk.scrollTo({left:i*trk.clientWidth,behavior:still?'auto':'smooth'})}show(i);return}
+function go(i){i=Math.max(0,Math.min(D.length-1,i));if(i===cur)return;const now=i>=N;
+ if(still){pg.classList.toggle('np',now);if(!now)trk.scrollLeft=i*trk.clientWidth;show(i,1);return}
  tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i?'true':'false'));
  pg.classList.add('fx');clearTimeout(go.t);go.t=setTimeout(()=>{pg.classList.toggle('np',now);if(!now)trk.scrollLeft=i*trk.clientWidth;show(i,1);requestAnimationFrame(()=>requestAnimationFrame(()=>pg.classList.remove('fx')))},240)}
 trk.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(!pg.classList.contains('np'))show(Math.round(trk.scrollLeft/trk.clientWidth))},90)},{passive:true});
