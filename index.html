@@ -303,7 +303,8 @@ nav img{height:22px;width:auto;display:block}
 .ft{background:var(--navy);color:#fff}
 .ft dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 28px;margin:0}
 .ft dt{color:#9fb0d0}
-.ft dd{margin:0}
+.ft dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){.ft dl{grid-template-columns:minmax(0,1fr);gap:0}.ft dt{margin-top:18px;font-size:.9em}.ft dt:first-child{margin-top:0}.ft dd{margin-top:4px}}
 .end{max-width:1120px;margin:0 auto;padding:22px 24px 40px;border-top:1px solid #ffffff24;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;color:#8f9bb6;font-size:14px}
 .end img{height:18px;width:auto}
 
