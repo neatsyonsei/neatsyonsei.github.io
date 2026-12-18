@@ -87,7 +87,7 @@ nav img{height:22px;width:auto;display:block}
 </style>
 <header class="hero" id="top">
 <div class="stage">
-<div class="ph"><img src="wheel.jpg" alt="" width="2400" height="1263"></div>
+<div class="ph"><img src="wheel.jpg" alt="" width="2400" height="1263"><canvas class="sea" aria-hidden="true"></canvas></div>
 <div class="veil"></div>
 <div class="w">
 <img class="logo" src="logo-w.png" alt="Y-NEATS. NAVIGARE OCEANUM, SINCE 2023" width="1400" height="900">
@@ -542,5 +542,29 @@ targets.forEach(t=>io.observe(t));
 })();
 </script>
 
+<style>
+/* sharp image + moving sea */
+.stage .ph img{filter:none!important;opacity:1!important}
+.ph canvas.sea{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(#0000,#000 12%);mask-image:linear-gradient(#0000,#000 12%)}
+@media (prefers-reduced-motion:reduce){.ph canvas.sea{display:none}}
+</style>
+<script>
+(function(){
+var ph=document.querySelector('.hero .ph');if(!ph||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var img=ph.querySelector('img'),cv=ph.querySelector('canvas.sea'),c=cv.getContext('2d'),m=new Image(),W=0,H=0,vis=false,raf=0,t0=0;
+m.src='seamask.png';
+function size(){var d=Math.min(2,devicePixelRatio||1),w=img.clientWidth,h=img.clientHeight;if(w!==W||h!==H){W=w;H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);c.setTransform(d,0,0,d,0,0);}}
+function draw(ts){raf=0;if(!vis||!img.complete||!m.complete){if(vis)raf=requestAnimationFrame(draw);return}
+ size();var t=ts/1000,IW=img.naturalWidth,IH=img.naturalHeight,y0=.37,y1=.68,st=2/H*IH;
+ c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);
+ for(var sy=y0*IH;sy<y1*IH;sy+=st){var f=(sy/IH-.385)/(y1-.385);if(f<0)f=0;
+  var amp=(1.2+9*f*f)*(W/2400),ph1=sy/IH*90,dx=amp*Math.sin(t*1.1-ph1)+amp*.45*Math.sin(t*.63+ph1*.37),
+   dy=(.6+3.5*f*f)*(W/2400)*Math.sin(t*.9-ph1*.8);
+  c.drawImage(img,0,sy,IW,st+1,dx-W*.01,sy/IH*H+dy,W*1.02,(st+1)/IH*H);}
+ c.globalCompositeOperation='destination-in';c.drawImage(m,0,0,W,H);
+ raf=requestAnimationFrame(draw);}
+var io=new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(draw)});io.observe(ph);
+})();
+</script>
 </body>
 </html>
