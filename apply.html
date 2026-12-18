@@ -31,19 +31,19 @@ nav img{height:22px;width:auto;display:block}
 .menu a:hover{color:#fff}
 @media(max-width:1080px){.menu{gap:16px}.menu a{font-size:14px}nav .w{gap:16px}}
 @media(max-width:860px){.menu{display:none}}
-main{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column}
-.in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9vh 24px 12vh}
-.logo{width:min(300px,64vw);height:auto;display:block}
-h1{margin:44px 0 0;font:600 clamp(34px,6vw,60px)/1.2 "Noto Serif KR",serif;letter-spacing:-.01em}
-.term{margin:10px 0 0;font-size:15px;color:#aab6cf;letter-spacing:.04em}
-.lead{margin:26px 0 0;font-size:18px;color:#e6ebf5}
-.req{list-style:none;margin:22px 0 0;padding:0;font-size:15.5px;color:#c4cde0;line-height:1.9}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-width:200px;margin-top:40px;padding:16px 32px;font-size:16px;font-weight:500;text-decoration:none;line-height:1;background:#fff;color:#051434;border:1px solid #fff;transition:background .15s}
-.btn:hover{background:#dfe6f3;border-color:#dfe6f3}
-.ct{margin:36px 0 0;font-size:14.5px;color:#aab6cf;line-height:1.9}
+main{flex:1;display:flex}
+.in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3vh 24px 5vh;min-height:calc(100vh - 61px);min-height:calc(100svh - 61px)}
+.logo{width:auto;height:clamp(110px,21vh,200px);display:block}
+h1{margin:clamp(14px,3vh,32px) 0 0;font:600 clamp(40px,min(8vw,12vh),112px)/1.15 "Noto Serif KR",serif;letter-spacing:-.01em;white-space:nowrap}
+.lead{margin:clamp(14px,3vh,28px) 0 0;font-size:clamp(16px,2.2vh,20px);color:#e6ebf5}
+.req{margin:8px 0 0;font-size:clamp(14px,1.9vh,16.5px);color:#aab6cf}
+.ct{margin:6px 0 0;font-size:clamp(14px,1.9vh,16.5px);color:#aab6cf}
 .ct a{color:#c4cde0;text-decoration:none}
 .ct a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.in{padding:7vh 20px 10vh}h1{margin-top:34px}.lead{font-size:16px}.req{font-size:14.5px}.btn{width:100%;max-width:340px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:clamp(20px,4.5vh,44px);padding:16px 34px;font-size:17px;font-weight:600;text-decoration:none;line-height:1;background:#fff;color:#051434;border:1px solid #fff;transition:background .15s}
+.btn:hover{background:#dfe6f3;border-color:#dfe6f3}
+.btn svg{width:18px;height:18px}
+@media(max-width:600px){h1{white-space:normal;font-size:clamp(38px,11vw,56px)}.logo{height:120px}.btn{width:100%;max-width:340px}}
 </style>
 </head>
 <body>
@@ -54,15 +54,11 @@ h1{margin:44px 0 0;font:600 clamp(34px,6vw,60px)/1.2 "Noto Serif KR",serif;lette
 <main>
 <div class="in">
 <img class="logo" src="logo-w.png" alt="Y-NEATS. NAVIGARE OCEANUM, SINCE 2023" width="1400" height="900">
-<h1>9기 리크루팅</h1>
-<p class="term">2027년 1학기</p>
+<h1>2027-1 9기 리크루팅</h1>
 <p class="lead">Y-NEATS와 두 학기를 함께 항해할 9기 학회원을 기다립니다.</p>
-<ul class="req">
-<li>글로벌 무역환경과 수출입 실무에 관심 있는 분</li>
-<li>전공 무관, 두 학기 이상 연속 활동 가능한 연세대학교 학생</li>
-</ul>
-<a class="btn" href="form">지원하기</a>
-<p class="ct">문의 <a href="mailto:neatsyonsei@gmail.com">neatsyonsei@gmail.com</a><br>Instagram <a href="https://www.instagram.com/yonsei_neats/" target="_blank" rel="noopener">@yonsei_neats</a></p>
+<p class="req">전공 무관, 두 학기 이상 연속 활동 가능한 연세대학교 학생</p>
+<p class="ct"><a href="mailto:neatsyonsei@gmail.com">neatsyonsei@gmail.com</a></p>
+<a class="btn" href="yneats-9-application.zip" download="Y-NEATS 9기 지원서.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>지원서 다운로드</a>
 </div>
 </main>
 </body>
