@@ -16,7 +16,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Y-NEATS", "alternateName": ["연세대학교 실전무역학회", "Yonsei Navigators of Economic and Trade Studies"], "url": "https://yneats.com/", "logo": "https://yneats.com/oval-n.png", "foundingDate": "2023", "email": "neatsyonsei@gmail.com", "sameAs": ["https://www.instagram.com/yonsei_neats/"], "parentOrganization": {"@type": "CollegeOrUniversity", "name": "연세대학교"}}</script>
-<link rel="icon" type="image/png" href="fav.png?v=8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="144x144" href="/fav.png?v=8">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--navy:#001a54;--bg:#ffffff;--tint:#eef2f8;--ink:#0c1630;--mute:#5b6478;--line:#d5dcea;--sea:#001a54}
@@ -545,19 +547,9 @@ targets.forEach(t=>io.observe(t));
 
 
 <style>
-/* hero image: top fades, clears as you scroll */
-.stage .ph img{filter:none!important;opacity:1!important;--g:linear-gradient(#0000 0,#0000001a calc(var(--m,65%) * .2),#00000066 calc(var(--m,65%) * .45),#000000b8 calc(var(--m,65%) * .72),#000 var(--m,65%));-webkit-mask-image:var(--g)!important;mask-image:var(--g)!important}
-@media (prefers-reduced-motion:reduce){.stage .ph img{--m:24%}}
+/* hero image: no fade */
+.stage .ph img{filter:none!important;opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important}
 </style>
-<script>
-(function(){
-var ph=document.querySelector('.hero .ph'),img=ph&&ph.querySelector('img');if(!img||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var raf=0;
-function f(){raf=0;var r=ph.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.9))),e=p*p*(3-2*p);
- img.style.setProperty('--m',(65-41*e).toFixed(1)+'%');}
-addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
-})();
-</script>
 
 </body>
 </html>
